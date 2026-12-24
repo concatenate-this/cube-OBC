@@ -18,12 +18,6 @@ typedef struct{
     float gyro_z;
 } sensorData;
 
-typedef struct{
-    unsigned int packet_id;
-    time_t timestamp;
-    sensorData sensors;
-    unsigned short crc;
-} telemetryPacket;
 
 typedef struct{
     sensorData sensors;
@@ -33,4 +27,6 @@ typedef struct{
     unsigned int error_cnt;
 }OBCState;
 
+void initialise_obc(OBCState *obc);
+void read_sensors(OBCState *obc);
 #endif

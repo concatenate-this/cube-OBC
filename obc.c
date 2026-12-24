@@ -10,15 +10,15 @@ void initialise_obc(OBCState *obc){ //use -> instead of . because obc is pointer
     obc->packet_cntr=0;
     obc->error_cnt = 0;
     obc->next_packet=1;
-    obc->temperature=0.0f;
-    obc->battery_voltage=5.0f;
-    obc->gyro_x=0.0f;
-    obc->gyro_y=0.0f;
-    obc->gyro_z=0.0f;
+    obc->sensors.temperature=0.0f;
+    obc->sensors.battery_voltage=5.0f;
+    obc->sensors.gyro_x=0.0f;
+    obc->sensors.gyro_y=0.0f;
+    obc->sensors.gyro_z=0.0f;
     srand((unsigned int) time (NULL));
 }
 
-void read_sensor(OBCState *obc){
+void read_sensors(OBCState *obc){
     //generating random sensor values (for now).
     /*
     temp: -20c to 60c
@@ -26,4 +26,11 @@ void read_sensor(OBCState *obc){
     gyro readings: -250deg/s to 250deg/s
     */
     
+    //value = min + random*(max-min)
+    obc->sensors.temperature=-20.0f+ (((float)rand()/RAND_MAX)*80.0f);
+    obc->sensors.battery_voltage=3.0f+(((float)rand()/RAND_MAX)*2.0f);
+    obc->sensors.gyro_x=-250.0f+(((float)rand()/RAND_MAX)*500.0f);
+    obc->sensors.gyro_y=-250.0f+(((float)rand()/RAND_MAX)*500.0f);
+    obc->sensors.gyro_z=-250.0f+(((float)rand()/RAND_MAX)*500.0f);
 }
+
