@@ -1,6 +1,9 @@
 #include <stdio.h>
 #include "obc.h"
 #include "telemetry.h"
+#include <stdlib.h>
+#include <string.h>
+
 
 int main(void) {
     OBCState obc;
@@ -21,10 +24,15 @@ int main(void) {
     create_telemetry(&obc, &packet);
     printf("Packet ID: %u\n", packet.packet_id);
     const unsigned char test[] = "123456789";
+    
+
 
 unsigned short result = calculate_crc16(test, 9);
 
 printf("CRC: 0x%04X\n", result);
+
+printf("----------------\n");
+printf("Packet CRC: 0x%04X\n", (unsigned int)packet.crc);
 
     return 0;
 }

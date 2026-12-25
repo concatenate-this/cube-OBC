@@ -1,12 +1,17 @@
 #include "telemetry.h"
+#include <string.h>
 
 void create_telemetry(OBCState *obc, telemetryPacket *packet){
-    packet -> packet_id = obc -> next_packet++;
+    unsigned char buffer[TELEMETRY_SIZE];
+    
+    packet-> packet_id = obc -> next_packet++;
     obc->packet_cntr++;
 
     packet->timestamp=time(NULL);
     packet -> sensors = obc-> sensors;
-    packet-> crc = 0;
+    unsigned int length = serialize_telemetry(packet,buffer);
+    packet ->crc = calculate_crc16(buffer,length);
+    
 }
 
 unsigned short calculate_crc16(const unsigned char *data,unsigned int length){
@@ -25,4 +30,25 @@ unsigned short calculate_crc16(const unsigned char *data,unsigned int length){
         }
     }
     return crc;
+}
+
+unsigned int serialize_telemetry(const telemetryPacket *packet, unsigned char *buffer){
+    unsigned int offset=0;
+    memcpy(buffer+offset, &packet->packet_id, sizeof(packet->packet_id));
+    offset+= sizeof(packet->packet_id);
+    memcpy(buffer+offset, &packet->timestamp, sizeof(packet->timestamp));
+    offset+= sizeof(packet->timestamp);
+    memcpy(buffer+offset, &packet->sensors.temperature, sizeof(packet->sensors.temperature));
+    offset+= sizeof(packet->sensors.temperature);
+    memcpy(buffer+offset, &packet->sensors.battery_voltage, sizeof(packet->sensors.battery_voltage));
+    offset+= sizeof(packet->sensors.battery_voltage);
+
+    memcpy(buffer+offset, &packet->sensors.gyro_x, sizeof(packet->sensors.gyro_x));
+    offset+= sizeof(packet->sensors.gyro_x);
+    memcpy(buffer+offset, &packet->sensors.gyro_y, sizeof(packet->sensors.gyro_y));
+    offset+= sizeof(packet->sensors.gyro_y);
+    memcpy(buffer+offset, &packet->sensors.gyro_z, sizeof(packet->sensors.gyro_z));
+    offset+= sizeof(packet->sensors.gyro_z);
+
+    return offset;
 }
