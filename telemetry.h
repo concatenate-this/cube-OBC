@@ -14,5 +14,5 @@ typedef struct{
 void create_telemetry(OBCState *obc, telemetryPacket *packet);
 unsigned short calculate_crc16(const unsigned char *data,unsigned int length);
 unsigned int serialize_telemetry(const telemetryPacket *packet, unsigned char *buffer);
-
+void transmit_packet(OBCState *obc, const telemetryPacket *packet);
 #endif

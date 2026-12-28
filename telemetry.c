@@ -52,3 +52,18 @@ unsigned int serialize_telemetry(const telemetryPacket *packet, unsigned char *b
 
     return offset;
 }
+
+void transmit_packet(OBCState *obc, const telemetryPacket *packet){
+    unsigned char buffer[TELEMETRY_SIZE +2];
+    unsigned int  length = serialize_telemetry(packet,buffer);
+    buffer[length] = (unsigned char)(packet->crc >> 8);
+    buffer[length + 1] = (unsigned char)(packet->crc & 0xFF);
+    length += 2;  
+    // Transmit the buffer
+    unsigned char received[TELEMETRY_SIZE + 2];
+    memcpy(received, buffer, length);
+    received[0] ^= 0x01;
+    unsigned short received_crc = ((unsigned short)received[length - 2] << 8) | received[length - 1];
+    unsigned short calculated_crc = calculate_crc16(received, length - 2);
+    
+}
