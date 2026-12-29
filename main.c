@@ -34,5 +34,7 @@ printf("CRC: 0x%04X\n", result);
 printf("----------------\n");
 printf("Packet CRC: 0x%04X\n", (unsigned int)packet.crc);
 
+transmit_packet(&obc, &packet);
+
     return 0;
 }

@@ -1,5 +1,7 @@
 #include "telemetry.h"
 #include <string.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 void create_telemetry(OBCState *obc, telemetryPacket *packet){
     unsigned char buffer[TELEMETRY_SIZE];
@@ -62,8 +64,17 @@ void transmit_packet(OBCState *obc, const telemetryPacket *packet){
     // Transmit the buffer
     unsigned char received[TELEMETRY_SIZE + 2];
     memcpy(received, buffer, length);
+    if (rand() % 100 < 10) {
     received[0] ^= 0x01;
+    printf("Transmission corruption simulated.\n");
+}
     unsigned short received_crc = ((unsigned short)received[length - 2] << 8) | received[length - 1];
     unsigned short calculated_crc = calculate_crc16(received, length - 2);
-    
+    if (received_crc == calculated_crc) {
+        printf("Packet transmitted successfully. CRC matches.\n");
+        
+    } else {
+        printf("Packet transmission failed. CRC mismatch.\n");
+        obc->error_cnt++;
+    }
 }
