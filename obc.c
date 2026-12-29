@@ -34,3 +34,16 @@ void read_sensors(OBCState *obc){
     obc->sensors.gyro_z=-250.0f+(((float)rand()/RAND_MAX)*500.0f);
 }
 
+void display_status(const OBCState *obc){
+    if (obc == NULL) return;
+    printf("Operating Mode: %s\n", obc->mode == NORMAL_MODE ? "NORMAL" : "LOW POWER");
+    printf("Executing STATUS command...\n");
+    printf("Temperature: %.2f °C\n", obc->sensors.temperature);
+    printf("Battery Voltage: %.2f V\n", obc->sensors.battery_voltage);
+    printf("Gyroscope X: %.2f deg/s\n", obc->sensors.gyro_x);
+    printf("Gyroscope Y: %.2f deg/s\n", obc->sensors.gyro_y);
+    printf("Gyroscope Z: %.2f deg/s\n", obc->sensors.gyro_z);
+    printf("Packet Count: %u\n", obc->packet_cntr);
+    printf("Next Packet ID: %u\n", obc->next_packet);
+    printf("Error Count: %u\n", obc->error_cnt);
+}

@@ -29,4 +29,5 @@ typedef struct{
 
 void initialise_obc(OBCState *obc);
 void read_sensors(OBCState *obc);
+void display_status(const OBCState *obc);
 #endif
